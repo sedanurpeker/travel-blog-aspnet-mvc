@@ -1,4 +1,4 @@
-# ✈️ Travel Blog Platform
+#  Travel Blog Platform
 
 [![ASP.NET MVC](https://img.shields.io/badge/ASP.NET_MVC-C%23-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
 [![SQL Server](https://img.shields.io/badge/Microsoft_SQL_Server-CC2927?logo=microsoft-sql-server&logoColor=white)](https://www.microsoft.com/en-us/sql-server)
@@ -7,14 +7,14 @@
 A web application where users can share their travel experiences, write blog posts, and leave comments.
 Built with the ASP.NET MVC framework, it includes an admin panel for managing blog posts, comments, and contact messages. Designed for travel enthusiasts, the platform features a clean, user-friendly interface.
 
-## 📑 Table of Contents
+##  Table of Contents
 
 - [Features](#-features)
 - [Tech Stack](#-tech-stack)
 - [Project Structure](#-project-structure)
 - [Getting Started](#-getting-started)
 
-## ✨ Features
+##  Features
 
 - **Blog Management:** Add, update, and delete blog posts through the admin panel.
 - **Comment Management:** List, edit, and delete user comments.
@@ -22,7 +22,7 @@ Built with the ASP.NET MVC framework, it includes an admin panel for managing bl
 - **Authentication:** Secure login system protecting access to the admin panel.
 - **User-Friendly Interface:** A modern, clean design focused on user experience.
 
-## 🛠 Tech Stack
+##  Tech Stack
 
 | Category | Technology |
 |---|---|
@@ -32,7 +32,7 @@ Built with the ASP.NET MVC framework, it includes an admin panel for managing bl
 | **Authentication** | Forms Authentication |
 | **Other** | Google Maps API |
 
-## 📂 Project Structure
+##  Project Structure
 
 ```
 travel-blog-aspnet-mvc/
@@ -54,7 +54,7 @@ travel-blog-aspnet-mvc/
 └── web.config                  → Database connection string and Forms Authentication settings
 ```
 
-## 🚀 Getting Started
+##  Getting Started
 
 1. Clone the repository:
 
