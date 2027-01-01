@@ -11,9 +11,19 @@ A travel blog built with ASP.NET MVC 5, Entity Framework 6 and SQL Server. Visit
 - Admin panel to create, edit and delete posts
 - Comment and contact message management
 
-| Recent posts | Admin panel |
+## Screenshots
+
+| Recent posts | Post page |
 |---|---|
-| ![Recent posts](docs/posts.png) | ![Post list in the admin panel](docs/admin.png) |
+| ![Recent posts](docs/posts.png) | ![Post page](docs/post.png) |
+
+| About page | Admin panel: posts |
+|---|---|
+| ![About page](docs/about.png) | ![Post list in the admin panel](docs/admin.png) |
+
+| Admin panel: comments |
+|---|
+| ![Comment list in the admin panel](docs/comments.png) |
 
 ## Security
 
