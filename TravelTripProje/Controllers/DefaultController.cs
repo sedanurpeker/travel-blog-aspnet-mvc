@@ -15,34 +15,34 @@ namespace TravelTripProje.Controllers
             var degerler = c.Blogs.Take(8).ToList();
             return View(degerler);
         }
-        public ActionResult About()
-        {
-
-            return View();
-        }
+        [ChildActionOnly]
         public PartialViewResult Partial1()
         {
             var degerler = c.Blogs.OrderByDescending(x => x.ID).Take(2).ToList();
             return PartialView(degerler);
         }
+        [ChildActionOnly]
         public PartialViewResult Partial2()
         {
             var deger = c.Blogs.Where(x => x.ID == 1).ToList();
             return PartialView(deger);
         }
+        [ChildActionOnly]
         public PartialViewResult Partial3()
         {
-            var deger = c.Blogs.Take(10).ToList();
+            var deger = c.Blogs.OrderByDescending(x => x.ID).Take(10).ToList();
             return PartialView(deger);
         }
+        [ChildActionOnly]
         public PartialViewResult Partial4()
         {
             var deger = c.Blogs.Take(3).ToList();
             return PartialView(deger);
         }
+        [ChildActionOnly]
         public PartialViewResult Partial5()
         {
-            var deger = c.Blogs.Take(3).OrderByDescending(x => x.ID).ToList();
+            var deger = c.Blogs.OrderByDescending(x => x.ID).Take(3).ToList();
             return PartialView(deger);
         }
     }

@@ -8,7 +8,6 @@
     <title>Benimle Seyahat - Giriş Yap</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-    <meta name="keywords" content="Master Login Form Widget Tab Form, Login Forms, Sign up Forms, Registration Forms, News letter Forms, Elements" />
     <script type="application/x-javascript">
         addEventListener("load", function() { setTimeout(hideURLbar, 0); }, false);
         function hideURLbar(){ window.scrollTo(0,1); }
@@ -94,22 +93,6 @@
                 font-size: 16px;
             }
 
-        .checkbox-group {
-            display: flex;
-            justify-content: flex-start;
-            align-items: center;
-            margin-bottom: 20px;
-        }
-
-            .checkbox-group input {
-                margin-right: 10px;
-            }
-
-            .checkbox-group label {
-                font-size: 14px;
-                color: #666;
-            }
-
         .login-btn {
             width: 100%;
             padding: 10px;
@@ -124,44 +107,6 @@
 
             .login-btn:hover {
                 background-color: #e600b3;
-            }
-
-        .social-login {
-            margin-top: 20px;
-        }
-
-            .social-login p {
-                font-size: 14px;
-                color: #666;
-                margin-bottom: 10px;
-            }
-
-        .social-btn {
-            display: inline-block;
-            padding: 10px 20px;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-            font-size: 14px;
-            text-decoration: none;
-            margin: 0 5px;
-            transition: background-color 0.3s;
-            background-color: #f5f5f5;
-        }
-
-            .social-btn i {
-                margin-right: 5px;
-            }
-
-            .social-btn.facebook {
-                color: #3b5998;
-            }
-
-            .social-btn.google {
-                color: #db4437;
-            }
-
-            .social-btn:hover {
-                background-color: #e0e0e0;
             }
 
         .clear {
@@ -180,6 +125,7 @@
             <div class="mail-form-agile">
                 @using (Html.BeginForm("Login", "GirisYap", FormMethod.Post))
                 {
+                    @Html.AntiForgeryToken()
                     <div class="input-group">
                         <i class="fas fa-user"></i>
                         <input type="text" name="Kullanici" placeholder="Kullanıcı Adınız" required="" />
@@ -188,19 +134,10 @@
                         <i class="fas fa-lock"></i>
                         <input type="password" name="Sifre" placeholder="Şifre" required="" />
                     </div>
-                    <div class="checkbox-group">
-                        <input type="checkbox" id="remember" name="RememberMe">
-                        <label for="remember">Beni Hatırla</label>
-                    </div>
                     <input type="submit" class="login-btn" value="Giriş Yap">
                 }
             </div>
             <div class="clear"></div>
-        </div>
-        <div class="social-login">
-            <p>Veya Giriş Yap</p>
-            <a href="https://www.facebook.com/" class="social-btn facebook"><i class="fab fa-facebook-f"></i> Facebook</a>
-            <a href="https://www.google.com/" class="social-btn google"><i class="fab fa-google"></i> Google</a>
         </div>
     </div>
 </body>

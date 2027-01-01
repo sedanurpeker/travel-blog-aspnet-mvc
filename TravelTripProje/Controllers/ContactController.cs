@@ -5,22 +5,38 @@ namespace TravelTripProje.Controllers
 {
     public class ContactController : Controller
     {
-        private readonly Context _context = new Context();
+        private readonly Context c = new Context();
 
-        // GET: İletişim formunu gösterir
         [HttpGet]
         public ActionResult Index()
         {
-            return View(new Iletisim()); // Boş bir Iletisim nesnesi ile formu aç
+            return View(new Iletisim());
         }
 
-        // POST: Kullanıcıdan gelen mesajı kaydeder
         [HttpPost]
-        public ActionResult SendMessage(Iletisim iletisim)
+        [ValidateAntiForgeryToken]
+        public ActionResult SendMessage([Bind(Include = "AdSoyad,Mail,Konu,Mesaj")] Iletisim iletisim)
         {
-            _context.Iletisims.Add(iletisim);
-            _context.SaveChanges();
-            return View("Index", new Iletisim()); // Formu sıfırlanmış şekilde geri döndür
+            if (string.IsNullOrWhiteSpace(iletisim.AdSoyad)
+                || string.IsNullOrWhiteSpace(iletisim.Mail)
+                || string.IsNullOrWhiteSpace(iletisim.Mesaj))
+            {
+                ModelState.AddModelError("", "Ad soyad, mail ve mesaj zorunludur.");
+                return View("Index", iletisim);
+            }
+            c.Iletisims.Add(iletisim);
+            c.SaveChanges();
+            TempData["Mesaj"] = "Mesajın gönderildi.";
+            return RedirectToAction("Index");
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                c.Dispose();
+            }
+            base.Dispose(disposing);
         }
     }
 }

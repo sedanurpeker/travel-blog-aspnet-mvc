@@ -23,7 +23,9 @@
                 }
             </span>
 
-            <p>@X.Aciklama.Substring(0, 20)...</p>
+            <p>@(X.Aciklama != null && X.Aciklama.Length > 20
+                ? X.Aciklama.Substring(0, 20) + "..."
+                : X.Aciklama)</p>
             <p><a href="/Blog/BlogDetay/@X.ID"><span class="read">Devamını Oku>></span></a></p>
         </div>
     </div>

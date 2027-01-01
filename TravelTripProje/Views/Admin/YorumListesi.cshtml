@@ -24,7 +24,13 @@
             <td>@x.Mail</td>
             <td>@x.Yorum</td>
             <td>@x.Blog.Baslik</td>
-            <td><a href="/Admin/YorumSil/@x.ID" class="btn btn-danger">Sil</a></td>
+            <td>
+                @using (Html.BeginForm("YorumSil", "Admin", new { id = x.ID }, FormMethod.Post, new { onsubmit = "return confirm('Silinsin mi?');" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button class="btn btn-danger">Sil</button>
+                }
+            </td>
             <td><a href="/Admin/YorumGetir/@x.ID" class="btn btn-warning">Güncelle</a></td>
         </tr>
     }
