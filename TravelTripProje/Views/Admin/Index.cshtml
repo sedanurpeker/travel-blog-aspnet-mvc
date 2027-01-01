@@ -20,9 +20,15 @@
         <tr>
             <td>@x.ID</td>
             <td>@x.Baslik</td>
-            <td><a href="/Admin/BlogSil/@x.ID" class="btn btn-danger">Sil</a></td>
+            <td>
+                @using (Html.BeginForm("BlogSil", "Admin", new { id = x.ID }, FormMethod.Post, new { onsubmit = "return confirm('Silinsin mi?');" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button class="btn btn-danger">Sil</button>
+                }
+            </td>
             <td><a href="/Admin/BlogGetir/@x.ID" class="btn btn-warning">Güncelle</a></td>
-            <td><a href="#" class="btn btn-info">Detaylar</a></td>
+            <td><a href="/Blog/BlogDetay/@x.ID" class="btn btn-info">Detaylar</a></td>
         </tr>
     }
 </table>

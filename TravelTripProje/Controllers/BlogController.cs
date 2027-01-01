@@ -1,43 +1,77 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Linq;
 using System.Web.Mvc;
 using TravelTripProje.Models.Siniflar;
+
 namespace TravelTripProje.Controllers
 {
     public class BlogController : Controller
     {
-        // GET: Blog
-        Context c = new Context();
-        BlogYorum by = new BlogYorum();
+        private readonly Context c = new Context();
+
         public ActionResult Index()
         {
-            by.Deger1 = c.Blogs.ToList();
-            by.Deger3 = c.Blogs.OrderByDescending(x => x.ID).Take(3).ToList();
-            return View(by);
+            return View(new BlogYorum
+            {
+                Deger1 = c.Blogs.ToList(),
+                Deger3 = SonBloglar()
+            });
         }
 
         public ActionResult BlogDetay(int id)
         {
-            // var blogbul = c.Blogs.Where(x => x.ID == id).ToList();
-            by.Deger1 = c.Blogs.Where(x => x.ID == id).ToList();
-            by.Deger2 = c.Yorumlars.Where(x => x.BlogId == id).ToList();
-            by.Deger3 = c.Blogs.OrderByDescending(x => x.ID).Take(3).ToList();
-            return View(by);
+            var blog = c.Blogs.Where(x => x.ID == id).ToList();
+            if (blog.Count == 0)
+            {
+                return HttpNotFound();
+            }
+            return View(new BlogYorum
+            {
+                Deger1 = blog,
+                Deger2 = c.Yorumlars.Where(x => x.BlogId == id).ToList(),
+                Deger3 = SonBloglar()
+            });
         }
-        [HttpGet]
-        public PartialViewResult YorumYap(int id)
+
+        [ChildActionOnly]
+        public PartialViewResult YorumFormu(int id)
         {
             ViewBag.deger = id;
-            return PartialView();
+            return PartialView("YorumYap");
         }
+
         [HttpPost]
-        public PartialViewResult YorumYap(Yorumlar y)
+        [ValidateAntiForgeryToken]
+        public ActionResult YorumYap([Bind(Include = "KullaniciAdi,Mail,Yorum,BlogId")] Yorumlar y)
         {
-            c.Yorumlars.Add(y);
-            c.SaveChanges();
-            return PartialView();
+            if (!c.Blogs.Any(x => x.ID == y.BlogId))
+            {
+                return HttpNotFound();
+            }
+            if (string.IsNullOrWhiteSpace(y.KullaniciAdi) || string.IsNullOrWhiteSpace(y.Yorum))
+            {
+                TempData["YorumHata"] = "Kullanıcı adı ve yorum zorunludur.";
+            }
+            else
+            {
+                c.Yorumlars.Add(y);
+                c.SaveChanges();
+                TempData["YorumMesaj"] = "Yorumun eklendi.";
+            }
+            return RedirectToAction("BlogDetay", new { id = y.BlogId });
+        }
+
+        private System.Collections.Generic.List<Blog> SonBloglar()
+        {
+            return c.Blogs.OrderByDescending(x => x.ID).Take(3).ToList();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing)
+            {
+                c.Dispose();
+            }
+            base.Dispose(disposing);
         }
     }
 }

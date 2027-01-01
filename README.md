@@ -1,71 +1,64 @@
-#  Travel Blog Platform
+# Travel Blog
 
-[![ASP.NET MVC](https://img.shields.io/badge/ASP.NET_MVC-C%23-512BD4?logo=dotnet&logoColor=white)](https://dotnet.microsoft.com/)
-[![SQL Server](https://img.shields.io/badge/Microsoft_SQL_Server-CC2927?logo=microsoft-sql-server&logoColor=white)](https://www.microsoft.com/en-us/sql-server)
-[![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+A travel blog built with ASP.NET MVC 5, Entity Framework 6 and SQL Server. Visitors read posts and leave comments, and an admin panel manages the content. The interface is in Turkish.
 
-A web application where users can share their travel experiences, write blog posts, and leave comments.
-Built with the ASP.NET MVC framework, it includes an admin panel for managing blog posts, comments, and contact messages. Designed for travel enthusiasts, the platform features a clean, user-friendly interface.
+![Home page](docs/home.png)
 
-##  Table of Contents
+## Features
 
-- [Features](#-features)
-- [Tech Stack](#-tech-stack)
-- [Project Structure](#-project-structure)
-- [Getting Started](#-getting-started)
+- Blog list and post pages with comments
+- Contact form
+- Admin panel to create, edit and delete posts
+- Comment and contact message management
 
-##  Features
-
-- **Blog Management:** Add, update, and delete blog posts through the admin panel.
-- **Comment Management:** List, edit, and delete user comments.
-- **Contact Messages:** View and delete messages submitted by users.
-- **Authentication:** Secure login system protecting access to the admin panel.
-- **User-Friendly Interface:** A modern, clean design focused on user experience.
-
-##  Tech Stack
-
-| Category | Technology |
+| Recent posts | Admin panel |
 |---|---|
-| **Backend** | ASP.NET MVC (C#) |
-| **Database** | Microsoft SQL Server |
-| **Frontend** | HTML, CSS, JavaScript |
-| **Authentication** | Forms Authentication |
-| **Other** | Google Maps API |
+| ![Recent posts](docs/posts.png) | ![Post list in the admin panel](docs/admin.png) |
 
-##  Project Structure
+## Security
 
-```
-travel-blog-aspnet-mvc/
-├── Controllers/
-│   ├── AboutController.cs      → Manages the About page
-│   ├── AdminController.cs      → Admin panel operations for blogs, comments, and contact messages
-│   ├── BlogController.cs       → Lists blog posts and displays post details
-│   ├── ContactController.cs    → Manages the contact page and messages
-│   ├── LoginController.cs      → Login and logout operations
-│   └── DefaultController.cs    → Home page and other static pages
-│
-├── Views/
-│   ├── Admin/                  → Views for the admin panel (blog list, comment list, etc.)
-│   ├── Blog/                   → Views for blog posts and comments
-│   ├── Login/Login.cshtml      → Login page
-│   └── Default/                → Home page and other static pages
-│
-├── Models/                     → Database models (Blog, Comments, Contact, etc.)
-└── web.config                  → Database connection string and Forms Authentication settings
+- Admin pages require Forms Authentication
+- Passwords are stored as salted PBKDF2 hashes
+- Forms use anti-forgery tokens, and deletions accept only POST requests
+
+## Tech stack
+
+C#, ASP.NET MVC 5, .NET Framework 4.7.2, Entity Framework 6 (Code First), SQL Server, Razor
+
+## Run locally
+
+Requires Windows, Visual Studio with the ASP.NET workload, and SQL Server Express.
+
+1. Clone the repository and open `TravelTripProje.sln`.
+2. Check the `Context` connection string in `TravelTripProje/Web.config`.
+3. Press `F5`. Entity Framework creates the `TravelDb` database when a page first uses it.
+4. Add an admin user in SQL Server Management Studio:
+
+```sql
+USE TravelDb;
+INSERT INTO Admins (Kullanici, Sifre) VALUES ('admin', 'choose-a-password');
 ```
 
-##  Getting Started
+5. Sign in at `/GirisYap/Login`. The password is replaced with its hash on the first sign-in.
 
-1. Clone the repository:
+A new database has no posts. Add them from the admin panel.
 
-```bash
-git clone https://github.com/sedanurpeker/travel-blog-aspnet-mvc.git
+## Project structure
+
+```text
+TravelTripProje/
+├── Controllers/     Public pages, sign-in and admin panel
+├── Models/Siniflar/ Entities and the database context
+├── Security/        Password hashing
+└── Views/           Razor pages
 ```
 
-2. Set up the database:
-   - Create a database named `TravelTripDB` on Microsoft SQL Server.
-   - Update the connection string in `web.config` with your own settings.
+## Limitations
 
-3. Run the project:
-   - Open the project in Visual Studio.
-   - Run it with IIS Express or your own server.
+- There are no automated tests.
+- Comments are published without approval.
+- Post images are added as links and cannot be uploaded.
+
+## Credits
+
+The visual design is based on free templates by [W3Layouts](http://w3layouts.com), used under [CC BY 3.0](http://creativecommons.org/licenses/by/3.0/).

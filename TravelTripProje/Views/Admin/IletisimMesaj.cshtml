@@ -13,6 +13,7 @@
             <th>E-posta</th>
             <th>Konu</th>
             <th>Mesaj</th>
+            <th>Sil</th>
         </tr>
     </thead>
     <tbody>
@@ -24,7 +25,13 @@
                 <td>@item.Mail</td>
                 <td>@item.Konu</td>
                 <td>@item.Mesaj</td>
-                <td><a href="/Admin/MesajSil/@item.ID" class="btn btn-danger">Sil</a></td>
+                <td>
+                @using (Html.BeginForm("MesajSil", "Admin", new { id = item.ID }, FormMethod.Post, new { onsubmit = "return confirm('Silinsin mi?');" }))
+                {
+                    @Html.AntiForgeryToken()
+                    <button class="btn btn-danger">Sil</button>
+                }
+            </td>
             </tr>
         }
     </tbody>
